@@ -1,0 +1,2218 @@
+/* 导入主题变量 */
+@import './themes.css';
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-secondary);
+  transition: all 0.3s ease;
+}
+
+/* Ant Design 表格样式覆盖 */
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:nth-child(odd) > td {
+  background-color: var(--bg-primary);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:nth-child(even) > td {
+  background-color: var(--primary-light);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background-color: var(--primary-light) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+  background-color: var(--primary-light) !important;
+}
+
+/* 表格合计行样式 */
+.ant-table-wrapper .ant-table-summary {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* 表格边框 */
+.ant-table-wrapper .ant-table {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.ant-table-wrapper .ant-table-cell {
+  border-right: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 卡片容器 */
+.page-container {
+  padding: 16px 24px;
+  min-height: 100vh;
+  background-color: var(--bg-secondary);
+}
+
+.page-header {
+  margin-bottom: 16px;
+}
+
+/* 筛选区域样式 */
+.filter-section {
+  background-color: var(--bg-primary);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-item .ant-select,
+.filter-item .ant-picker {
+  width: 180px;
+}
+
+.filter-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 数据表格容器 */
+.table-section {
+  background-color: var(--bg-primary);
+  border-radius: 4px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+}
+
+/* 详情页容器 */
+.detail-container {
+  background-color: var(--bg-primary);
+  border-radius: 4px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  box-shadow: 0px 0px 8px 6px var(--shadow-color);
+  overflow: hidden;
+}
+
+.detail-header {
+  background-color: var(--primary-light);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-alert {
+  margin: 8px 16px;
+  background-color: var(--primary-light);
+  border: none;
+}
+
+/* 指令信息区域 */
+.info-section {
+  padding: 16px;
+}
+
+.info-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px 24px;
+}
+
+.info-item {
+  display: flex;
+  gap: 8px;
+}
+
+.info-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: right;
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: var(--text-primary);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 流程信息区域 */
+.process-section {
+  padding: 16px;
+  border-top: 1px dashed var(--border-color);
+}
+
+/* 流程节点图 - 水平居中 */
+.process-timeline-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 16px 0;
+  overflow-x: auto;
+}
+
+/* 流程节点包装器 - 节点+箭头 */
+.process-node-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* 箭头连接 */
+.node-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.process-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+}
+
+.node-card {
+  width: 116px;
+  height: 76px;
+  background-color: var(--primary-light);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  box-shadow: 0px 2px 14px 2px rgba(199, 168, 110, 0.2273);
+}
+
+.node-card.current {
+  background-color: #E3E3E3;
+  border: 1px solid var(--error-color);
+  box-shadow: 0px 2px 13px 2px rgba(198, 198, 198, 0.3308);
+}
+
+.node-card.pending {
+  background-color: #E3E3E3;
+  border: 1px solid var(--error-color);
+  box-shadow: 0px 2px 13px 2px rgba(198, 198, 198, 0.3308);
+}
+
+/* 货基详情页节点卡片样式 - 根据设计稿 */
+.node-card-design {
+  /* 样式在组件内联样式中定义 */
+}
+
+.node-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.node-card.current .node-card-title,
+.node-card.pending .node-card-title {
+  color: var(--text-secondary);
+}
+
+.node-card-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.process-connector {
+  width: 24px;
+  height: 8px;
+  background: linear-gradient(90deg, var(--primary-color) -11%, var(--bg-primary) 111%);
+  margin: 0 4px;
+  margin-bottom: 34px;
+}
+
+.process-connector.pending {
+  background: linear-gradient(90deg, #B5B8BE -11%, var(--bg-primary) 111%);
+}
+
+/* 图例 - 居中显示 */
+.process-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+/* 无需执行图例 */
+.legend-box.no-need {
+  background-color: #E0E0E0;
+  border: none;
+  box-shadow: none;
+}
+
+/* 再次待处理图例 */
+.legend-box.repending {
+  background-color: #4A90E2;
+  border: none;
+  box-shadow: 0px 2px 8px 2px rgba(74, 144, 226, 0.3);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-box.executed {
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.legend-box.failed {
+  background-color: var(--error-dark);
+  border: 1px solid var(--error-color);
+}
+
+.legend-box.executing {
+  background-color: var(--secondary-color);
+  border: 1px solid var(--secondary-color);
+}
+
+.legend-box.pending {
+  background-color: #E3E3E3;
+  border: 1px solid var(--error-color);
+}
+
+.legend-box.no-need {
+  background-color: #B5B8BE;
+  border: 1px solid var(--error-color);
+}
+
+.legend-box.repending {
+  background-color: #F7AE48;
+  border: 1px solid #F7AE48;
+}
+
+.legend-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: 20px;
+}
+
+/* 状态标签 */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-tag.executing {
+  background-color: var(--secondary-color);
+  color: var(--text-primary);
+  border: 1px solid var(--secondary-color);
+}
+
+.status-tag.pending {
+  background-color: #E3E3E3;
+  color: var(--text-secondary);
+  border: 1px solid var(--error-color);
+}
+
+.status-tag.cancelled {
+  background-color: var(--error-color);
+  color: var(--text-primary);
+  border: 1px solid var(--error-color);
+}
+
+.status-tag.executed {
+  background-color: var(--primary-color);
+  color: var(--text-primary);
+  border: 1px solid var(--error-color);
+}
+
+.status-tag.failed {
+  background-color: var(--error-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--error-color);
+}
+
+/* 面包屑样式 */
+.page-breadcrumb {
+  margin-bottom: 12px;
+}
+
+/* 按钮组 */
+.button-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* 顶部统计提示模块 */
+.statistics-banner {
+  background-color: var(--bg-primary);
+  border-radius: 4px;
+  padding: 16px 24px;
+  margin-bottom: 12px;
+  box-shadow: 0px 0px 8px 6px var(--shadow-color);
+}
+
+.statistics-content {
+  background: linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  border: 0.5px solid;
+  border-image: linear-gradient(180deg, var(--gradient-border-start) 0%, var(--gradient-border-end) 100%) 1;
+  border-radius: 4px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.statistics-dot {
+  width: 5px;
+  height: 5px;
+  background-color: var(--error-dark);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.statistics-text {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.statistics-highlight {
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* 表头筛选下拉样式 */
+.ant-table-wrapper .ant-table-filter-trigger {
+  margin-left: 4px;
+  color: var(--text-secondary);
+}
+
+/* 表格可调整宽度 */
+.ant-table-wrapper .ant-table {
+  table-layout: auto;
+}
+
+.ant-table-wrapper .ant-table-cell {
+  min-width: auto;
+}
+
+/* 表头筛选行样式 */
+.table-with-filter {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+body.dark-theme .table-with-filter {
+  border: 1px solid #2F323A;
+}
+
+/* 统一滚动容器 - 表头、筛选行、数据行一起滚动 */
+.table-unified-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* 数据表格样式 */
+.resizable-data-table .ant-table {
+  border: none;
+}
+
+.resizable-data-table .ant-table-thead > tr > th {
+  display: none; /* 隐藏 Table 自带的表头 */
+}
+
+.resizable-data-table .ant-table-cell {
+  border-right: 1px solid var(--border-color);
+}
+
+.resizable-data-table .ant-table-tbody > tr > td {
+  border-right: 1px solid var(--border-color);
+}
+
+body.dark-theme .resizable-data-table .ant-table-cell {
+  border-right: 1px solid #2F323A;
+}
+
+body.dark-theme .resizable-data-table .ant-table-tbody > tr > td {
+  border-right: 1px solid #2F323A;
+}
+
+.resizable-data-table .ant-table-tbody > tr > td:last-child {
+  border-right: none;
+}
+
+/* 表头行 - 使用 transform 同步滚动 */
+.table-header-row {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  will-change: transform;
+}
+
+body.dark-theme .table-header-row {
+  border-bottom: 1px solid #2F323A;
+}
+
+.table-header-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-right: 1px solid var(--border-color);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+body.dark-theme .table-header-cell {
+  border-right: 1px solid #2F323A;
+}
+
+.table-header-cell:last-child {
+  border-right: none;
+}
+
+.header-title {
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 筛选行 */
+.table-filter-row {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-bottom: 2px solid var(--primary-color);
+  will-change: transform;
+}
+
+.table-filter-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-right: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+body.dark-theme .table-filter-cell {
+  border-right: 1px solid #2F323A;
+}
+
+.table-filter-cell:last-child {
+  border-right: none;
+}
+
+/* 筛选控件样式 */
+.table-filter-cell .ant-picker,
+.table-filter-cell .ant-select,
+.table-filter-cell .ant-input {
+  border-color: var(--primary-color) !important;
+  border-radius: 2px;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.table-filter-cell .ant-picker:hover,
+.table-filter-cell .ant-select:not(.ant-select-disabled):hover,
+.table-filter-cell .ant-input:hover {
+  border-color: var(--primary-dark) !important;
+}
+
+.table-filter-cell .ant-picker-focused,
+.table-filter-cell .ant-select-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+/* 筛选行下拉菜单样式 */
+.table-filter-cell .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.table-filter-cell .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.table-filter-cell .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.table-filter-cell .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的下拉选择框选中项 */
+body.dark-theme .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的筛选控件样式 */
+body.dark-theme .table-filter-cell .ant-picker,
+body.dark-theme .table-filter-cell .ant-select,
+body.dark-theme .table-filter-cell .ant-input {
+  border-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker:hover,
+body.dark-theme .table-filter-cell .ant-select:not(.ant-select-disabled):hover,
+body.dark-theme .table-filter-cell .ant-input:hover {
+  border-color: var(--primary-dark) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-focused,
+body.dark-theme .table-filter-cell .ant-select-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+/* 深色皮肤下的筛选行下拉菜单样式 */
+body.dark-theme .table-filter-cell .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的下拉选择框选中项 */
+body.dark-theme .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的筛选行日期选择器样式 */
+body.dark-theme .table-filter-cell .ant-picker-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-header {
+  border-bottom: 1px solid var(--border-color) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-header-view {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-cell-in-view:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .table-filter-cell .ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 筛选行枚举值颜色 */
+.table-filter-cell .ant-select .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.table-filter-cell .ant-select .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.table-filter-cell .ant-select .ant-select-selector .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 筛选行单选模式下的枚举值颜色 */
+.table-filter-cell .ant-select-single .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.table-filter-cell .ant-select-single .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 筛选行多选模式下的枚举值颜色 */
+.table-filter-cell .ant-select-multiple .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.table-filter-cell .ant-select-multiple .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* 全局下拉选择组件样式 */
+.ant-select {
+  color: var(--text-primary) !important;
+}
+
+.ant-select .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-select .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+.ant-select .ant-select-selector .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 单选模式下的枚举值颜色 */
+.ant-select-single .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-select-single .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 多选模式下的枚举值颜色 */
+.ant-select-multiple .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-select-multiple .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.ant-select-multiple .ant-select-selector .ant-select-selection-item-remove {
+  color: var(--text-primary) !important;
+}
+
+.ant-select-multiple .ant-select-selector .ant-select-selection-item-remove:hover {
+  color: var(--text-primary) !important;
+  background-color: var(--primary-color) !important;
+}
+
+.ant-select:hover .ant-select-selector {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+.ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 确保所有下拉选项字体为主题色 */
+.ant-select-dropdown-menu-item * {
+  color: var(--text-primary) !important;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* 深色皮肤下的滚动条样式 */
+body.dark-theme ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* 确保划款指令执行弹窗中的下拉选择框样式 */
+.dark-modal .ant-select {
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 确保划款指令执行弹窗中的下拉选项字体为主题色 */
+.dark-modal .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.dark-modal .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select-dropdown-menu-item * {
+  color: var(--text-primary) !important;
+}
+
+/* 确保划款指令执行弹窗中的下拉选择框面板样式 */
+.dark-modal .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的下拉选择框选中项 */
+body.dark-theme .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 全局日期选择器样式 */
+.ant-picker {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-picker:hover {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-picker-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+.ant-picker .ant-picker-input input {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker .ant-picker-suffix {
+  color: var(--text-secondary) !important;
+}
+
+.ant-picker-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-picker-header {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-picker-header-view {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-cell-in-view:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+}
+
+.ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 全局输入框样式 */
+.ant-input {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-input:hover {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+.ant-input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 全局按钮样式 */
+.ant-btn {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.ant-btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn-primary:hover {
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 全局面包屑样式 */
+.ant-breadcrumb {
+  color: var(--text-secondary) !important;
+}
+
+.ant-breadcrumb a {
+  color: var(--text-secondary) !important;
+}
+
+.ant-breadcrumb a:hover {
+  color: var(--primary-color) !important;
+}
+
+.ant-breadcrumb-separator {
+  color: var(--text-tertiary) !important;
+}
+
+/* 全局模态框样式 */
+.ant-modal {
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-modal-content {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-modal-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-modal-title {
+  color: var(--text-primary) !important;
+}
+
+.ant-modal-body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-modal-footer {
+  background-color: var(--bg-primary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* 全局抽屉样式 */
+.ant-drawer {
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-drawer-content {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-drawer-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-drawer-title {
+  color: var(--text-primary) !important;
+}
+
+.ant-drawer-body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-drawer-footer {
+  background-color: var(--bg-primary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* 数据表格 - 与表头同步列宽 */
+.resizable-data-table .ant-table {
+  border: none;
+}
+
+.resizable-data-table .ant-table-thead > tr > th {
+  display: none;
+}
+
+.resizable-data-table .ant-table-cell {
+  border-right: 1px solid var(--border-color);
+}
+
+.resizable-data-table .ant-table-tbody > tr > td {
+  border-right: 1px solid var(--border-color);
+}
+
+body.dark-theme .resizable-data-table .ant-table-cell {
+  border-right: 1px solid #2F323A;
+}
+
+body.dark-theme .resizable-data-table .ant-table-tbody > tr > td {
+  border-right: 1px solid #2F323A;
+}
+
+.resizable-data-table .ant-table-tbody > tr > td:last-child {
+  border-right: none;
+}
+
+/* 分页 */
+.table-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.pagination-info {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-number {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 合计行 */
+.table-summary-row {
+  display: flex;
+  background: var(--primary-light);
+  border-top: 2px solid var(--primary-color);
+}
+
+.summary-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px 4px;
+  border-right: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.summary-cell:last-child {
+  border-right: none;
+}
+
+.summary-cell.amount-cell {
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+
+/* 列宽调整手柄 */
+.column-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.2s;
+  pointer-events: auto;
+}
+
+.column-resize-handle:hover {
+  background: rgba(221, 175, 89, 0.3);
+}
+
+.column-resize-handle:active {
+  background: rgba(221, 175, 89, 0.6);
+  cursor: col-resize;
+}
+
+/* 表格行斑马纹 */
+.ant-table-wrapper .ant-table-row.even-row > td {
+  background-color: var(--bg-primary);
+}
+
+.ant-table-wrapper .ant-table-row.odd-row > td {
+  background-color: var(--primary-light);
+}
+
+/* 深色皮肤下的表格行样式 */
+body.dark-theme .ant-table-wrapper .ant-table-row.even-row > td {
+  background-color: var(--bg-primary);
+}
+
+body.dark-theme .ant-table-wrapper .ant-table-row.odd-row > td {
+  background-color: var(--bg-tertiary);
+}
+
+/* 风控任务分发列表样式 */
+.task-distribution-table {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.task-distribution-table .ant-table-tbody > tr > td {
+  border-right: 1px solid var(--border-color);
+}
+
+.task-distribution-table .ant-table-tbody > tr > td:last-child {
+  border-right: none;
+}
+
+/* 子表格样式 */
+.child-table {
+  margin: 8px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.child-table .ant-table-tbody > tr > td {
+  border-right: 1px solid var(--border-color);
+  padding: 8px 16px;
+}
+
+.child-table .ant-table-tbody > tr > td:last-child {
+  border-right: none;
+}
+
+/* 展开行内容 */
+.expanded-row-content {
+  padding: 0 16px;
+}
+
+/* 状态标签样式 */
+.status-tag.assigned {
+  background-color: var(--primary-color);
+  color: var(--text-primary);
+  border: 1px solid var(--primary-color);
+}
+
+.status-tag.pending {
+  background-color: #E3E3E3;
+  color: var(--text-secondary);
+  border: 1px solid var(--error-color);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--primary-light);
+}
+
+/* 下拉筛选组件样式 */
+.ant-select {
+  color: var(--text-primary) !important;
+}
+
+.ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 确保所有下拉选项字体为主题色 */
+.ant-select-dropdown-menu-item * {
+  color: var(--text-primary) !important;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* 深色皮肤下的滚动条样式 */
+body.dark-theme ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* 确保划款指令执行弹窗中的下拉选择框样式 */
+.dark-modal .ant-select {
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select .ant-select-selector .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 确保划款指令执行弹窗中的下拉选项字体为主题色 */
+.dark-modal .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.dark-modal .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-modal .ant-select-dropdown-menu-item * {
+  color: var(--text-primary) !important;
+}
+
+/* 确保划款指令执行弹窗中的下拉选择框面板样式 */
+.dark-modal .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的下拉选择框选中项 */
+body.dark-theme .ant-select-dropdown-menu-item-selected {
+  background-color: var(--primary-light) !important;
+  color: var(--primary-color) !important;
+}
+
+.ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+.ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 按钮组件样式 */
+.ant-btn {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-btn:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.ant-btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn-primary:hover {
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 日期选择器样式 */
+.ant-picker {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-picker:hover {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-picker-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+.ant-picker-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.ant-picker-header {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-picker-header-view {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-cell-in-view:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+}
+
+.ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 输入框样式 */
+.ant-input {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-input:hover {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-input-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+.ant-input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 面包屑样式 */
+.ant-breadcrumb {
+  color: var(--text-secondary) !important;
+}
+
+.ant-breadcrumb a {
+  color: var(--text-secondary) !important;
+}
+
+.ant-breadcrumb a:hover {
+  color: var(--primary-color) !important;
+}
+
+.ant-breadcrumb-separator {
+  color: var(--text-tertiary) !important;
+}
+
+/* 顶部导航样式 */
+.top-nav {
+  height: auto;
+  min-height: 64px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 深色皮肤下的顶部导航样式 */
+body.dark-theme .top-nav {
+  background-color: var(--bg-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 深色皮肤下的顶部导航内容样式 */
+body.dark-theme .top-nav-content {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 深色皮肤下的logo和菜单容器样式 */
+body.dark-theme .logo-and-menu {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 深色皮肤下的logo样式 */
+body.dark-theme .logo h1 {
+  color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的菜单项样式 */
+body.dark-theme .top-menu {
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .top-menu .ant-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .top-menu .ant-menu-item:hover {
+  color: var(--primary-color) !important;
+  background-color: rgba(221, 175, 89, 0.1) !important;
+}
+
+body.dark-theme .top-menu .ant-menu-item-selected {
+  color: var(--primary-color) !important;
+  background-color: rgba(221, 175, 89, 0.1) !important;
+}
+
+/* 深色皮肤下的Select组件样式 */
+body.dark-theme .ant-modal-title {
+  color: var(--text-primary) !important;
+}
+
+/* 深色皮肤下的卡片组件 */
+body.dark-theme .ant-card {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .ant-card-head {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-theme .ant-card-head-title {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-card-body {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 深色皮肤下的日历组件 */
+body.dark-theme .ant-picker-panel {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .ant-picker-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-theme .ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+body.dark-theme .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::after {
+  border-color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-select .ant-select-selector {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .ant-select .ant-select-selector .ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-select .ant-select-selector .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 深色皮肤下的输入框样式 */
+body.dark-theme .ant-input {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-input:hover {
+  border-color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+body.dark-theme .ant-input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 深色皮肤下的按钮组件样式 */
+body.dark-theme .ant-btn {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-btn:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-btn-primary:hover {
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 深色皮肤下的复选框组件样式 */
+body.dark-theme .ant-checkbox .ant-checkbox-inner {
+  border-color: var(--border-color) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-checkbox:hover .ant-checkbox-inner {
+  border-color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的单选框组件样式 */
+body.dark-theme .ant-radio .ant-radio-inner {
+  border-color: var(--border-color) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-radio-checked .ant-radio-inner {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-radio:hover .ant-radio-inner {
+  border-color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的开关组件样式 */
+body.dark-theme .ant-switch {
+  background-color: var(--border-color) !important;
+}
+
+body.dark-theme .ant-switch-checked {
+  background-color: var(--primary-color) !important;
+}
+
+/* 深色皮肤下的标签组件样式 */
+body.dark-theme .ant-tag {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-tag-blue {
+  background-color: rgba(24, 144, 255, 0.2) !important;
+  border-color: rgba(24, 144, 255, 0.4) !important;
+  color: #1890ff !important;
+}
+
+body.dark-theme .ant-tag-green {
+  background-color: rgba(82, 196, 26, 0.2) !important;
+  border-color: rgba(82, 196, 26, 0.4) !important;
+  color: #52c41a !important;
+}
+
+body.dark-theme .ant-tag-yellow {
+  background-color: rgba(250, 204, 21, 0.2) !important;
+  border-color: rgba(250, 204, 21, 0.4) !important;
+  color: #faad14 !important;
+}
+
+body.dark-theme .ant-tag-red {
+  background-color: rgba(245, 34, 45, 0.2) !important;
+  border-color: rgba(245, 34, 45, 0.4) !important;
+  color: #ff4d4f !important;
+}
+
+body.dark-theme .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 深色皮肤下的下拉选择框头部 */
+body.dark-theme .ant-select-dropdown-menu {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 深色皮肤下的下拉选择框分组标题 */
+body.dark-theme .ant-select-dropdown-menu-title {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-secondary) !important;
+}
+
+/* 深色皮肤下的下拉选择框菜单项 */
+body.dark-theme .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 确保下拉选择框中的所有文字都是白色 */
+body.dark-theme .ant-select-dropdown-menu-item * {
+  color: var(--text-primary) !important;
+}
+
+/* 修复下拉选择框选项文字颜色 - 确保所有文字都可见 */
+body.dark-theme .ant-select-dropdown-menu-item,
+body.dark-theme .ant-select-dropdown-menu-item .ant-select-item-option-content,
+body.dark-theme .ant-select-dropdown-menu-item span {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 修复选中项的文字颜色 */
+body.dark-theme .ant-select-dropdown-menu-item-selected,
+body.dark-theme .ant-select-dropdown-menu-item-selected .ant-select-item-option-content,
+body.dark-theme .ant-select-dropdown-menu-item-selected span {
+  color: var(--primary-color) !important;
+  background-color: var(--primary-light) !important;
+}
+
+/* 修复悬停状态 */
+body.dark-theme .ant-select-dropdown-menu-item:hover,
+body.dark-theme .ant-select-dropdown-menu-item:hover .ant-select-item-option-content,
+body.dark-theme .ant-select-dropdown-menu-item:hover span {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-secondary) !important;
+}
+
+/* 修复 Ant Design 5.x 版本的选择框选项样式 */
+body.dark-theme .ant-select-item-option-content {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-select-item-option-active .ant-select-item-option-content {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-select-item-option-selected .ant-select-item-option-content {
+  color: var(--primary-color) !important;
+}
+
+/* 确保下拉组件在黑皮肤下完全可见 */
+body.dark-theme .ant-select-dropdown .ant-select-item {
+  color: var(--text-primary) !important;
+  background-color: var(--dropdown-item-bg) !important;
+}
+
+body.dark-theme .ant-select-dropdown .ant-select-item:hover {
+  background-color: var(--secondary-dropdown-item-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-select-dropdown .ant-select-item-option-selected {
+  background-color: var(--dropdown-selected-bg) !important;
+  color: var(--primary-color) !important;
+}
+
+/* 修复下拉框中的文字颜色 */
+body.dark-theme .ant-select-selection-item {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-select-selection-placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* 修复下拉框箭头图标颜色 */
+body.dark-theme .ant-select .ant-select-arrow {
+  color: var(--text-secondary) !important;
+}
+
+/* 深色皮肤下的下拉选择框菜单 */
+body.dark-theme .ant-select-dropdown-menu {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 深色皮肤下的DatePicker组件样式 */
+body.dark-theme .ant-picker {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker:hover {
+  border-color: var(--primary-color) !important;
+}
+
+body.dark-theme .ant-picker-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(221, 175, 89, 0.2) !important;
+}
+
+body.dark-theme .ant-picker .ant-picker-input input {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker .ant-picker-suffix {
+  color: var(--text-secondary) !important;
+}
+
+/* 日期选择器下拉面板 */
+body.dark-theme .ant-picker-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 确保日历选择器下拉面板完全适配黑皮肤 */
+body.dark-theme .ant-picker-dropdown {
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-picker-panel {
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-picker-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-theme .ant-picker-body {
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell-in-view:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-cell-disabled .ant-picker-cell-inner {
+  color: var(--text-tertiary) !important;
+}
+
+body.dark-theme .ant-picker-header-view {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-header-next-btn,
+body.dark-theme .ant-picker-header-prev-btn {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .ant-picker-header-next-btn:hover,
+body.dark-theme .ant-picker-header-prev-btn:hover {
+  color: var(--primary-color) !important;
+}
+
+/* 日期选择器头部 */
+body.dark-theme .ant-picker-header {
+  border-bottom: 1px solid var(--border-color) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 日期选择器头部文字 */
+body.dark-theme .ant-picker-header-view {
+  color: var(--text-primary) !important;
+}
+
+/* 日期选择器单元格 */
+body.dark-theme .ant-picker-cell-inner {
+  color: var(--text-primary) !important;
+}
+
+/* 日期选择器单元格悬停 */
+body.dark-theme .ant-picker-cell-in-view:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 日期选择器选中单元格 */
+body.dark-theme .ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 日期选择器月份选择器 */
+body.dark-theme .ant-picker-month-panel {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 日期选择器年份选择器 */
+body.dark-theme .ant-picker-year-panel {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 下拉选择框 */
+body.dark-theme .ant-select-dropdown {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 下拉选择框菜单项 */
+body.dark-theme .ant-select-dropdown-menu-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+/* 下拉选择框菜单项悬停 */
+body.dark-theme .ant-select-dropdown-menu-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+
+
+/* 深色皮肤下的风控管理Tab样式 */
+body.dark-theme .risk-tabs {
+  border-top-color: var(--border-color) !important;
+}
+
+body.dark-theme .risk-tab-content .ant-tabs-tab {
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .risk-tab-content .ant-tabs-tab:hover {
+  color: var(--primary-color) !important;
+}
+
+body.dark-theme .risk-tab-content .ant-tabs-tab-active {
+  color: var(--primary-color) !important;
+}
+
+.top-nav-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 顶部导航栏第一行（logo、菜单、皮肤切换） */
+.logo-and-menu {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  width: 100%;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.top-menu {
+  flex: 1;
+  margin-left: 48px;
+}
+
+/* 皮肤切换按钮 */
+.theme-toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.logo h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* 风控管理Tab样式 */
+.risk-tabs {
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.risk-tab-content {
+  padding: 0;
+  height: 48px;
+}
+
+.risk-tab-content .ant-tabs-nav {
+  margin: 0;
+  height: 100%;
+}
+
+.risk-tab-content .ant-tabs-tab {
+  font-size: 14px;
+  padding: 0 24px;
+  height: 48px;
+  line-height: 48px;
+  color: var(--text-primary);
+}
+
+.risk-tab-content .ant-tabs-tab-active {
+  color: var(--primary-color);
+}
+
+.risk-tab-content .ant-tabs-ink-bar {
+  background-color: var(--primary-color);
+}
+
+.risk-tab-content .ant-tabs-tab:hover {
+  color: var(--primary-color);
+}
+
+.top-menu .ant-menu-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 8px;
+  padding: 0 16px;
+  height: 64px;
+  line-height: 64px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.top-menu .ant-menu-item:hover {
+  color: var(--primary-color);
+  background-color: rgba(221, 175, 89, 0.1);
+}
+
+.top-menu .ant-menu-item-selected {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background-color: rgba(221, 175, 89, 0.1);
+}
+
+.top-menu .ant-menu-submenu-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 8px;
+  padding: 0 16px;
+  height: 64px;
+  line-height: 64px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.top-menu .ant-menu-submenu-title:hover {
+  color: var(--primary-color);
+  background-color: rgba(221, 175, 89, 0.1);
+}
+
+.top-menu .ant-menu-submenu-selected .ant-menu-submenu-title {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background-color: rgba(221, 175, 89, 0.1);
+}
+
+.top-menu .ant-menu-submenu-popup {
+  top: 64px !important;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.top-menu .ant-menu-submenu-popup .ant-menu-item {
+  height: 48px;
+  line-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border-bottom: none;
+}
+
+.top-menu .ant-menu-submenu-popup .ant-menu-item:hover {
+  background-color: rgba(221, 175, 89, 0.1);
+}
+
+.top-menu .ant-menu-submenu-popup .ant-menu-item-selected {
+  background-color: rgba(221, 175, 89, 0.2);
+  border-bottom: none;
+}
+
+/* 布局容器 */
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout-content {
+  flex: 1;
+  padding: 24px;
+  background-color: var(--bg-secondary);
+}
+
+/* Ant Design Calendar 暗黑模式适配 */
+.ant-picker-calendar {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-picker-calendar .ant-picker-panel {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-picker-calendar .ant-picker-body {
+  background-color: var(--bg-primary) !important;
+}
+
+.ant-picker-calendar .ant-picker-content th {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-calendar .ant-picker-content td {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-calendar .ant-picker-cell {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-calendar .ant-picker-cell-in-view {
+  color: var(--text-primary) !important;
+}
+
+.ant-picker-calendar .ant-picker-cell:hover .ant-picker-cell-inner {
+  background-color: var(--primary-light) !important;
+}
+
+.ant-picker-calendar .ant-picker-cell-selected .ant-picker-cell-inner {
+  background-color: var(--primary-color) !important;
+  color: var(--bg-primary) !important;
+}
+
+/* Calendar 卡片样式 */
+.ant-card {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-card .ant-card-head {
+  background-color: var(--bg-tertiary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-card .ant-card-body {
+  color: var(--text-primary) !important;
+}
+

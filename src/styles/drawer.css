@@ -1,0 +1,288 @@
+.drawer-content {
+  padding: 0;
+  background-color: var(--bg-primary);
+}
+
+/* 黑色皮肤Modal样式 */
+.dark-modal {
+  background-color: var(--bg-primary) !important;
+}
+
+.dark-modal .ant-modal-content {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.dark-modal .ant-modal-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.dark-modal .ant-modal-title {
+  color: var(--text-primary) !important;
+}
+
+/* 详情抽屉内内容 */
+.drawer-content .detail-header {
+  background-color: var(--primary-light);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 16px;
+  margin: -24px -24px 16px -24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-content .detail-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-content .detail-alert {
+  margin-bottom: 16px;
+  background-color: var(--primary-light);
+  border: none;
+}
+
+/* 指令信息区域 */
+.drawer-content .info-section {
+  margin-bottom: 16px;
+}
+
+.drawer-content .info-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-content .info-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.drawer-content .info-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px 24px;
+}
+
+.drawer-content .info-item {
+  display: flex;
+  gap: 8px;
+}
+
+.drawer-content .info-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: right;
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.drawer-content .info-value {
+  color: var(--text-primary);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 流程信息区域 */
+.drawer-content .process-section {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+}
+
+.drawer-content .process-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 16px 0;
+  overflow-x: auto;
+}
+
+.drawer-content .process-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  position: relative;
+}
+
+.drawer-content .node-card {
+  width: 116px;
+  height: 76px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  position: relative;
+}
+
+.drawer-content .node-card.executed {
+  background: linear-gradient(to bottom, var(--primary-color) 32px, var(--primary-light) 32px);
+  box-shadow: 0px 2px 14px 2px var(--shadow-color);
+}
+
+.drawer-content .node-card.executing {
+  background: linear-gradient(to bottom, var(--secondary-color) 32px, var(--primary-light) 32px);
+  box-shadow: 0px 2px 14px 2px var(--shadow-color);
+  border: 1px solid var(--primary-color);
+}
+
+.drawer-content .node-card.failed {
+  background: linear-gradient(to bottom, var(--error-color) 32px, var(--primary-light) 32px);
+  box-shadow: 0px 2px 14px 2px var(--shadow-color);
+}
+
+.drawer-content .node-card.pending {
+  height: 32px;
+  background-color: #E3E3E3;
+  box-shadow: 0px 2px 14px 2px var(--shadow-color);
+}
+
+.drawer-content .node-card.no_need {
+  height: 32px;
+  background: linear-gradient(to bottom, #E0E0E0 32px, var(--primary-light) 32px);
+  box-shadow: none;
+}
+
+.drawer-content .node-card.repending {
+  background: linear-gradient(to bottom, #4A90E2 32px, var(--primary-light) 32px);
+  box-shadow: 0px 2px 14px 2px var(--shadow-color);
+}
+
+.drawer-content .node-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.drawer-content .node-card.executing .node-card-title,
+.drawer-content .node-card.executed .node-card-title,
+.drawer-content .node-card.failed .node-card-title,
+.drawer-content .node-card.repending .node-card-title {
+  color: #FFFFFF;
+}
+
+.drawer-content .node-card.pending .node-card-title {
+  color: var(--text-secondary);
+}
+
+.drawer-content .node-card.no_need .node-card-title {
+  color: var(--text-tertiary);
+}
+
+.drawer-content .node-card-info {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.drawer-content .node-card.executing .node-card-info,
+.drawer-content .node-card.executed .node-card-info,
+.drawer-content .node-card.failed .node-card-info {
+  color: var(--text-secondary);
+}
+
+.drawer-content .node-card.pending .node-card-info {
+  color: var(--text-secondary);
+}
+
+.drawer-content .node-card.no_need .node-card-info {
+  color: var(--text-tertiary);
+}
+
+.drawer-content .node-card.repending .node-card-info {
+  color: var(--text-secondary);
+}
+
+.drawer-content .process-connector {
+  width: 24px;
+  height: 8px;
+  background: linear-gradient(90deg, var(--primary-color) -11%, var(--primary-color) 111%);
+  margin: 0 4px;
+  margin-bottom: 34px;
+  border-radius: 4px;
+}
+
+.drawer-content .process-connector.executing {
+  background: linear-gradient(90deg, var(--secondary-color) -11%, var(--secondary-color) 111%);
+}
+
+.drawer-content .process-connector.pending {
+  background: linear-gradient(90deg, #B5B8BE -11%, #B5B8BE 111%);
+}
+
+.drawer-content .process-connector.failed {
+  background: linear-gradient(90deg, var(--error-color) -11%, var(--error-color) 111%);
+}
+
+/* 图例 */
+.drawer-content .process-legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.drawer-content .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.drawer-content .legend-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.drawer-content .legend-box.executed {
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.drawer-content .legend-box.failed {
+  background-color: var(--error-dark);
+  border: 1px solid var(--error-dark);
+}
+
+.drawer-content .legend-box.executing {
+  background-color: var(--secondary-color);
+  border: 1px solid var(--secondary-color);
+}
+
+.drawer-content .legend-box.pending {
+  background-color: #E3E3E3;
+  border: 1px solid #E3E3E3;
+}
+
+.drawer-content .legend-box.no_need {
+  background-color: #B5B8BE;
+  border: 1px solid #B5B8BE;
+}
+
+.drawer-content .legend-box.repending {
+  background-color: #F7AE48;
+  border: 1px solid #F7AE48;
+}
+
+.drawer-content .legend-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: 20px;
+}
